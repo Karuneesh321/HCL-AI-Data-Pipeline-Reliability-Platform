@@ -155,10 +155,30 @@ class RecoverySimulator:
             index=False
         )
 
-        # Verify that the clean output contains no invalid rows.
-        invalid_records_remaining = int(
-            invalid_mask.loc[~invalid_mask].sum()
+        # Re-read and validate the generated artifact independently. Reusing
+        # the source mask here would miss errors in the clean-output selection
+        # or serialization step.
+        clean_output = pd.read_csv(clean_path)
+        clean_quantities = pd.to_numeric(
+            clean_output["quantity"], errors="coerce"
         )
+        clean_prices = pd.to_numeric(
+            clean_output["unit_price"], errors="coerce"
+        )
+        clean_dates = pd.to_datetime(
+            clean_output["order_date"], errors="coerce", utc=True
+        )
+        clean_invalid_mask = (
+            clean_output["order_id"].isna()
+            | clean_output["customer_id"].isna()
+            | clean_output["product_id"].isna()
+            | clean_quantities.isna()
+            | (clean_quantities <= 0)
+            | clean_prices.isna()
+            | (clean_prices < 0)
+            | clean_dates.isna()
+        )
+        invalid_records_remaining = int(clean_invalid_mask.sum())
 
         return {
     "operation": "QUARANTINE_INVALID_ORDERS",
