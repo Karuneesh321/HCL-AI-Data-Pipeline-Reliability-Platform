@@ -17,7 +17,7 @@ RULES = {
         "Removal of legitimate records or inflated metrics.",
         "Inspect batch identifiers and retry history."
     ),
-    "PAYMENT_RECONCILIATION_MISMATCH": (
+    "PAYMENT_MISMATCH": (
         "Possible inconsistency between order and payment records.",
         "Investigate unmatched payments and prepare reconciliation.",
         "Incorrect financial reporting or duplicate adjustments.",
@@ -35,7 +35,7 @@ RULES = {
         "Incomplete reporting or duplicate records.",
         "Verify timestamps, watermarks and processing windows."
     ),
-    "DQ_THRESHOLD_BREACH": (
+    "DATA_QUALITY_BREACH": (
         "Possible source data quality degradation.",
         "Review failed quality rules and prepare a quarantine plan.",
         "Invalid data propagation or rejection of legitimate records.",
@@ -45,9 +45,9 @@ RULES = {
 
 INCIDENT_ALIASES = {
     "DUPLICATE_BATCH_AFTER_RETRY": "DUPLICATE_BATCH",
-    "PAYMENT_MISMATCH": "PAYMENT_RECONCILIATION_MISMATCH",
-    "DATA_QUALITY_THRESHOLD_BREACH": "DQ_THRESHOLD_BREACH",
-    "DATA_QUALITY_BREACH": "DQ_THRESHOLD_BREACH",
+    "PAYMENT_RECONCILIATION_MISMATCH": "PAYMENT_MISMATCH",
+    "DATA_QUALITY_THRESHOLD_BREACH": "DATA_QUALITY_BREACH",
+    "DQ_THRESHOLD_BREACH": "DATA_QUALITY_BREACH",
     "LATE_DATA": "LATE_ARRIVING_DATA",
 }
 
