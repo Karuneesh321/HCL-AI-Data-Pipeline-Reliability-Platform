@@ -27,18 +27,17 @@ report = generate_monitoring_report()
 - Pipeline runs monitored: 6
 - Failed runs: 2
 - Warning runs: 4
-- Source records: 3,000
-- Loaded records: 2,163
-- Rejected records: 535
-- Error logs: 3
-- Warning logs: 3
 
 ## Testing
 
-- Automated tests: 12
-- Passed: 12
+- Automated tests: 18
+- Passed: 18
 - Failed: 0
-- Initial execution time: 3.11 seconds
+- Pass rate: 100%
+- Reconciliation definitions validated.
+- Zero source count handling verified.
+- Input DataFrame preservation verified.
+- JSON serialization verified.
 
 ## Generated Reports
 
@@ -52,8 +51,9 @@ report = generate_monitoring_report()
 Raw input files remain unchanged. All metrics are calculated deterministically using Python and Pandas without AI dependency.
 
 ## Known Limitations
-
-- Processed and rejected count semantics require confirmation.
+- Count definitions confirmed by the team leader.
+- Monitoring reports require regeneration after
+  the corrected synthetic input data is published.
 - Task-level failure stages and log-reported error stages are preserved separately.
 - Current automated tests validate the supplied synthetic dataset; additional edge-case testing is required.
 

@@ -129,3 +129,28 @@ def test_raw_data_unchanged():
 def test_json_serialization(report):
     result = json.dumps(report, allow_nan=False)
     assert isinstance(result, str)
+
+@pytest.mark.parametrize(
+    "source, processed, rejected, loaded",
+    [
+        (500, 0, 500, 0),
+        (500, 485, 15, 485),
+        (500, 480, 20, 480)
+    ]
+)
+def test_reconciliation_definition(
+    source, processed, rejected, loaded
+):
+    data = load_inputs()["pipeline_runs"].head(1).copy()
+
+    data["source_count"] = source
+    data["processed_count"] = processed
+    data["rejected_count"] = rejected
+    data["loaded_count"] = loaded
+
+    result = calculate_run_metrics(data).iloc[0]
+
+    assert result["processing_gap"] == 0
+    assert result["loading_gap"] == 0
+    assert not result["count_mismatch"]
+    assert not result["incomplete_load"]
