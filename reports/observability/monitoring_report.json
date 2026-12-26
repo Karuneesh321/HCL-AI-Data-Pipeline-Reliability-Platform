@@ -1,0 +1,530 @@
+{
+    "run_summary": {
+        "total_runs": 6,
+        "successful_runs": 0,
+        "failed_runs": 2,
+        "warning_runs": 4,
+        "total_source_records": 3000,
+        "total_loaded_records": 2163,
+        "total_rejected_records": 535,
+        "runs_with_count_mismatch": 5,
+        "incomplete_runs": 3
+    },
+    "task_summary": {
+        "total_tasks": 18,
+        "successful_tasks": 16,
+        "failed_tasks": 2,
+        "warning_tasks": 0,
+        "incomplete_tasks": 2,
+        "total_task_duration_seconds": 5355.0
+    },
+    "log_summary": {
+        "total_logs": 6,
+        "error_logs": 3,
+        "warning_logs": 3,
+        "info_logs": 0,
+        "affected_runs": 6
+    },
+    "quality_summary": {
+        "total_quality_checks": 7,
+        "failed_quality_checks": 7,
+        "checks_with_failed_records": 7,
+        "total_checked_count": 2736,
+        "total_failed_count": 254,
+        "affected_runs": 6
+    },
+    "run_reports": [
+        {
+            "run_id": "RUN-INC-01",
+            "pipeline_name": "orders_daily",
+            "pipeline_status": "FAILED",
+            "duration_seconds": 840.0,
+            "source_count": 500,
+            "processed_count": 500,
+            "rejected_count": 0,
+            "loaded_count": 320,
+            "source_load_gap": 180,
+            "processing_gap": 0,
+            "loading_gap": 180,
+            "load_percentage": 64.0,
+            "rejection_percentage": 0.0,
+            "count_mismatch": true,
+            "incomplete_load": true,
+            "failed_stages": [
+                "load"
+            ],
+            "error_log_stages": [
+                "LOAD"
+            ],
+            "error_codes": [
+                "LOAD_TIMEOUT"
+            ],
+            "incomplete_stages": [
+                "load"
+            ],
+            "task_summary": {
+                "total_tasks": 3,
+                "successful_tasks": 2,
+                "failed_tasks": 1,
+                "warning_tasks": 0,
+                "incomplete_tasks": 1,
+                "total_task_duration_seconds": 840.0
+            },
+            "log_summary": {
+                "total_logs": 1,
+                "error_logs": 1,
+                "warning_logs": 0,
+                "info_logs": 0,
+                "affected_runs": 1
+            },
+            "quality_summary": {
+                "total_quality_checks": 1,
+                "failed_quality_checks": 1,
+                "checks_with_failed_records": 1,
+                "total_checked_count": 500,
+                "total_failed_count": 180,
+                "affected_runs": 1
+            },
+            "evidence": [
+                {
+                    "evidence_id": "RUN-INC-01-LOG-001",
+                    "source_file": "pipeline_logs.csv",
+                    "description": "Run: RUN-INC-01 | Time: 2026-12-26 01:14:00+00:00 | Stage: LOAD | Severity: ERROR | Error code: LOAD_TIMEOUT",
+                    "observed_value": "Load timed out after 320 of 500 rows were committed to the demo target.",
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-01-DQ-001",
+                    "source_file": "data_quality_results.csv",
+                    "description": "Run: RUN-INC-01 | Rule: loaded_count_matches_source | Status: FAIL | Checked: 500",
+                    "observed_value": 180,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-01-source_load_gap",
+                    "source_file": "pipeline_runs.csv",
+                    "description": "RUN-INC-01: Source-to-load gap",
+                    "observed_value": 180,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-01-loading_gap",
+                    "source_file": "pipeline_runs.csv",
+                    "description": "RUN-INC-01: Processed-to-loaded gap",
+                    "observed_value": 180,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-01-T3",
+                    "source_file": "pipeline_tasks.csv",
+                    "description": "RUN-INC-01: Task load failed",
+                    "observed_value": "FAILED",
+                    "expected_value": "SUCCESS"
+                }
+            ]
+        },
+        {
+            "run_id": "RUN-INC-02",
+            "pipeline_name": "orders_daily_retry",
+            "pipeline_status": "WARNING",
+            "duration_seconds": 660.0,
+            "source_count": 500,
+            "processed_count": 520,
+            "rejected_count": 0,
+            "loaded_count": 520,
+            "source_load_gap": -20,
+            "processing_gap": -20,
+            "loading_gap": 0,
+            "load_percentage": 104.0,
+            "rejection_percentage": 0.0,
+            "count_mismatch": true,
+            "incomplete_load": false,
+            "failed_stages": [],
+            "error_log_stages": [],
+            "error_codes": [],
+            "incomplete_stages": [],
+            "task_summary": {
+                "total_tasks": 3,
+                "successful_tasks": 3,
+                "failed_tasks": 0,
+                "warning_tasks": 0,
+                "incomplete_tasks": 0,
+                "total_task_duration_seconds": 861.0
+            },
+            "log_summary": {
+                "total_logs": 1,
+                "error_logs": 0,
+                "warning_logs": 1,
+                "info_logs": 0,
+                "affected_runs": 1
+            },
+            "quality_summary": {
+                "total_quality_checks": 1,
+                "failed_quality_checks": 1,
+                "checks_with_failed_records": 1,
+                "total_checked_count": 520,
+                "total_failed_count": 20,
+                "affected_runs": 1
+            },
+            "evidence": [
+                {
+                    "evidence_id": "RUN-INC-02-LOG-001",
+                    "source_file": "pipeline_logs.csv",
+                    "description": "Run: RUN-INC-02 | Time: 2026-12-26 02:11:00+00:00 | Stage: LOAD | Severity: WARNING | Error code: RETRY_DUPLICATE_BATCH",
+                    "observed_value": "Retry processed a previously seen batch; duplicate order keys detected.",
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-02-DQ-001",
+                    "source_file": "data_quality_results.csv",
+                    "description": "Run: RUN-INC-02 | Rule: unique_order_id | Status: FAIL | Checked: 520",
+                    "observed_value": 20,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-02-source_load_gap",
+                    "source_file": "pipeline_runs.csv",
+                    "description": "RUN-INC-02: Source-to-load gap",
+                    "observed_value": -20,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-02-processing_gap",
+                    "source_file": "pipeline_runs.csv",
+                    "description": "RUN-INC-02: Processing count gap",
+                    "observed_value": -20,
+                    "expected_value": null
+                }
+            ]
+        },
+        {
+            "run_id": "RUN-INC-03",
+            "pipeline_name": "payments_reconciliation",
+            "pipeline_status": "WARNING",
+            "duration_seconds": 780.0,
+            "source_count": 500,
+            "processed_count": 358,
+            "rejected_count": 0,
+            "loaded_count": 358,
+            "source_load_gap": 142,
+            "processing_gap": 142,
+            "loading_gap": 0,
+            "load_percentage": 71.6,
+            "rejection_percentage": 0.0,
+            "count_mismatch": true,
+            "incomplete_load": false,
+            "failed_stages": [],
+            "error_log_stages": [
+                "RECONCILIATION"
+            ],
+            "error_codes": [
+                "PAYMENT_VARIANCE"
+            ],
+            "incomplete_stages": [],
+            "task_summary": {
+                "total_tasks": 3,
+                "successful_tasks": 3,
+                "failed_tasks": 0,
+                "warning_tasks": 0,
+                "incomplete_tasks": 0,
+                "total_task_duration_seconds": 882.0
+            },
+            "log_summary": {
+                "total_logs": 1,
+                "error_logs": 1,
+                "warning_logs": 0,
+                "info_logs": 0,
+                "affected_runs": 1
+            },
+            "quality_summary": {
+                "total_quality_checks": 2,
+                "failed_quality_checks": 2,
+                "checks_with_failed_records": 2,
+                "total_checked_count": 708,
+                "total_failed_count": 18,
+                "affected_runs": 1
+            },
+            "evidence": [
+                {
+                    "evidence_id": "RUN-INC-03-LOG-001",
+                    "source_file": "pipeline_logs.csv",
+                    "description": "Run: RUN-INC-03 | Time: 2026-12-26 02:43:00+00:00 | Stage: RECONCILIATION | Severity: ERROR | Error code: PAYMENT_VARIANCE",
+                    "observed_value": "Successful payment references and order totals do not reconcile.",
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-03-DQ-001",
+                    "source_file": "data_quality_results.csv",
+                    "description": "Run: RUN-INC-03 | Rule: payment_reference_unique | Status: FAIL | Checked: 358",
+                    "observed_value": 8,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-03-DQ-002",
+                    "source_file": "data_quality_results.csv",
+                    "description": "Run: RUN-INC-03 | Rule: payment_amount_matches_order | Status: FAIL | Checked: 350",
+                    "observed_value": 10,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-03-source_load_gap",
+                    "source_file": "pipeline_runs.csv",
+                    "description": "RUN-INC-03: Source-to-load gap",
+                    "observed_value": 142,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-03-processing_gap",
+                    "source_file": "pipeline_runs.csv",
+                    "description": "RUN-INC-03: Processing count gap",
+                    "observed_value": 142,
+                    "expected_value": null
+                }
+            ]
+        },
+        {
+            "run_id": "RUN-INC-04",
+            "pipeline_name": "orders_ingestion",
+            "pipeline_status": "FAILED",
+            "duration_seconds": 360.0,
+            "source_count": 500,
+            "processed_count": 0,
+            "rejected_count": 500,
+            "loaded_count": 0,
+            "source_load_gap": 500,
+            "processing_gap": 0,
+            "loading_gap": 0,
+            "load_percentage": 0.0,
+            "rejection_percentage": 100.0,
+            "count_mismatch": false,
+            "incomplete_load": false,
+            "failed_stages": [
+                "load"
+            ],
+            "error_log_stages": [
+                "INGESTION"
+            ],
+            "error_codes": [
+                "SCHEMA_DRIFT"
+            ],
+            "incomplete_stages": [
+                "load"
+            ],
+            "task_summary": {
+                "total_tasks": 3,
+                "successful_tasks": 2,
+                "failed_tasks": 1,
+                "warning_tasks": 0,
+                "incomplete_tasks": 1,
+                "total_task_duration_seconds": 903.0
+            },
+            "log_summary": {
+                "total_logs": 1,
+                "error_logs": 1,
+                "warning_logs": 0,
+                "info_logs": 0,
+                "affected_runs": 1
+            },
+            "quality_summary": {
+                "total_quality_checks": 1,
+                "failed_quality_checks": 1,
+                "checks_with_failed_records": 1,
+                "total_checked_count": 8,
+                "total_failed_count": 1,
+                "affected_runs": 1
+            },
+            "evidence": [
+                {
+                    "evidence_id": "RUN-INC-04-LOG-001",
+                    "source_file": "pipeline_logs.csv",
+                    "description": "Run: RUN-INC-04 | Time: 2026-12-26 03:06:00+00:00 | Stage: INGESTION | Severity: ERROR | Error code: SCHEMA_DRIFT",
+                    "observed_value": "Incoming field unit_cost was observed where the contract expects unit_price.",
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-04-DQ-001",
+                    "source_file": "data_quality_results.csv",
+                    "description": "Run: RUN-INC-04 | Rule: schema_contract_match | Status: FAIL | Checked: 8",
+                    "observed_value": 1,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-04-source_load_gap",
+                    "source_file": "pipeline_runs.csv",
+                    "description": "RUN-INC-04: Source-to-load gap",
+                    "observed_value": 500,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-04-T3",
+                    "source_file": "pipeline_tasks.csv",
+                    "description": "RUN-INC-04: Task load failed",
+                    "observed_value": "FAILED",
+                    "expected_value": "SUCCESS"
+                }
+            ]
+        },
+        {
+            "run_id": "RUN-INC-05",
+            "pipeline_name": "orders_incremental",
+            "pipeline_status": "WARNING",
+            "duration_seconds": 600.0,
+            "source_count": 500,
+            "processed_count": 500,
+            "rejected_count": 15,
+            "loaded_count": 485,
+            "source_load_gap": 15,
+            "processing_gap": -15,
+            "loading_gap": 15,
+            "load_percentage": 97.0,
+            "rejection_percentage": 3.0,
+            "count_mismatch": true,
+            "incomplete_load": true,
+            "failed_stages": [],
+            "error_log_stages": [],
+            "error_codes": [],
+            "incomplete_stages": [],
+            "task_summary": {
+                "total_tasks": 3,
+                "successful_tasks": 3,
+                "failed_tasks": 0,
+                "warning_tasks": 0,
+                "incomplete_tasks": 0,
+                "total_task_duration_seconds": 924.0
+            },
+            "log_summary": {
+                "total_logs": 1,
+                "error_logs": 0,
+                "warning_logs": 1,
+                "info_logs": 0,
+                "affected_runs": 1
+            },
+            "quality_summary": {
+                "total_quality_checks": 1,
+                "failed_quality_checks": 1,
+                "checks_with_failed_records": 1,
+                "total_checked_count": 500,
+                "total_failed_count": 15,
+                "affected_runs": 1
+            },
+            "evidence": [
+                {
+                    "evidence_id": "RUN-INC-05-LOG-001",
+                    "source_file": "pipeline_logs.csv",
+                    "description": "Run: RUN-INC-05 | Time: 2026-12-26 03:40:00+00:00 | Stage: INCREMENTAL_LOAD | Severity: WARNING | Error code: LATE_ARRIVING_DATA",
+                    "observed_value": "15 event dates are earlier than the last successful watermark.",
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-05-DQ-001",
+                    "source_file": "data_quality_results.csv",
+                    "description": "Run: RUN-INC-05 | Rule: event_after_watermark | Status: FAIL | Checked: 500",
+                    "observed_value": 15,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-05-source_load_gap",
+                    "source_file": "pipeline_runs.csv",
+                    "description": "RUN-INC-05: Source-to-load gap",
+                    "observed_value": 15,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-05-processing_gap",
+                    "source_file": "pipeline_runs.csv",
+                    "description": "RUN-INC-05: Processing count gap",
+                    "observed_value": -15,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-05-loading_gap",
+                    "source_file": "pipeline_runs.csv",
+                    "description": "RUN-INC-05: Processed-to-loaded gap",
+                    "observed_value": 15,
+                    "expected_value": null
+                }
+            ]
+        },
+        {
+            "run_id": "RUN-INC-06",
+            "pipeline_name": "orders_quality_gate",
+            "pipeline_status": "WARNING",
+            "duration_seconds": 720.0,
+            "source_count": 500,
+            "processed_count": 500,
+            "rejected_count": 20,
+            "loaded_count": 480,
+            "source_load_gap": 20,
+            "processing_gap": -20,
+            "loading_gap": 20,
+            "load_percentage": 96.0,
+            "rejection_percentage": 4.0,
+            "count_mismatch": true,
+            "incomplete_load": true,
+            "failed_stages": [],
+            "error_log_stages": [],
+            "error_codes": [],
+            "incomplete_stages": [],
+            "task_summary": {
+                "total_tasks": 3,
+                "successful_tasks": 3,
+                "failed_tasks": 0,
+                "warning_tasks": 0,
+                "incomplete_tasks": 0,
+                "total_task_duration_seconds": 945.0
+            },
+            "log_summary": {
+                "total_logs": 1,
+                "error_logs": 0,
+                "warning_logs": 1,
+                "info_logs": 0,
+                "affected_runs": 1
+            },
+            "quality_summary": {
+                "total_quality_checks": 1,
+                "failed_quality_checks": 1,
+                "checks_with_failed_records": 1,
+                "total_checked_count": 500,
+                "total_failed_count": 20,
+                "affected_runs": 1
+            },
+            "evidence": [
+                {
+                    "evidence_id": "RUN-INC-06-LOG-001",
+                    "source_file": "pipeline_logs.csv",
+                    "description": "Run: RUN-INC-06 | Time: 2026-12-26 04:12:00+00:00 | Stage: QUALITY_GATE | Severity: WARNING | Error code: QUALITY_THRESHOLD_BREACH",
+                    "observed_value": "Invalid dates, missing customer keys and negative quantities exceed the configured failure threshold.",
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-06-DQ-001",
+                    "source_file": "data_quality_results.csv",
+                    "description": "Run: RUN-INC-06 | Rule: order_record_validity | Status: FAIL | Checked: 500",
+                    "observed_value": 20,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-06-source_load_gap",
+                    "source_file": "pipeline_runs.csv",
+                    "description": "RUN-INC-06: Source-to-load gap",
+                    "observed_value": 20,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-06-processing_gap",
+                    "source_file": "pipeline_runs.csv",
+                    "description": "RUN-INC-06: Processing count gap",
+                    "observed_value": -20,
+                    "expected_value": null
+                },
+                {
+                    "evidence_id": "RUN-INC-06-loading_gap",
+                    "source_file": "pipeline_runs.csv",
+                    "description": "RUN-INC-06: Processed-to-loaded gap",
+                    "observed_value": 20,
+                    "expected_value": null
+                }
+            ]
+        }
+    ]
+}

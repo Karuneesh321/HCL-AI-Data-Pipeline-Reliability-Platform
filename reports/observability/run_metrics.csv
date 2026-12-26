@@ -1,0 +1,7 @@
+run_id,pipeline_name,start_time,end_time,status,source_count,processed_count,rejected_count,loaded_count,duration_seconds,source_load_gap,processing_gap,loading_gap,load_percentage,rejection_percentage,count_mismatch,incomplete_load
+RUN-INC-01,orders_daily,2026-12-26 01:00:00+00:00,2026-12-26 01:14:00+00:00,FAILED,500,500,0,320,840.0,180,0,180,64.0,0.0,True,True
+RUN-INC-02,orders_daily_retry,2026-12-26 02:00:00+00:00,2026-12-26 02:11:00+00:00,WARNING,500,520,0,520,660.0,-20,-20,0,104.0,0.0,True,False
+RUN-INC-03,payments_reconciliation,2026-12-26 02:30:00+00:00,2026-12-26 02:43:00+00:00,WARNING,500,358,0,358,780.0,142,142,0,71.6,0.0,True,False
+RUN-INC-04,orders_ingestion,2026-12-26 03:00:00+00:00,2026-12-26 03:06:00+00:00,FAILED,500,0,500,0,360.0,500,0,0,0.0,100.0,False,False
+RUN-INC-05,orders_incremental,2026-12-26 03:30:00+00:00,2026-12-26 03:40:00+00:00,WARNING,500,500,15,485,600.0,15,-15,15,97.0,3.0,True,True
+RUN-INC-06,orders_quality_gate,2026-12-26 04:00:00+00:00,2026-12-26 04:12:00+00:00,WARNING,500,500,20,480,720.0,20,-20,20,96.0,4.0,True,True
