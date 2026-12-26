@@ -1,0 +1,30 @@
+HCL HACKATHON - DAY 06
+LIVE GEMINI DIAGNOSIS VERIFICATION
+Requesting diagnosis...
+{
+  "incident_id": "INC-01",
+  "summary": "Incident INC-01: PARTIAL_LOAD. Pipeline status: FAILED. Affected records: 180.",
+  "evidence_refs": [
+    "EV-001",
+    "EV-002",
+    "EV-003"
+  ],
+  "likely_cause": "Possible interruption during the load stage.",
+  "recommended_actions": [
+    "Review failed load tasks and prepare an idempotent retry plan.",
+    "Request human approval before state-changing recovery."
+  ],
+  "risks": [
+    "Duplicate records or incomplete datasets."
+  ],
+  "confidence": "LOW",
+  "next_diagnostic_checks": [
+    "Compare source and target counts and inspect checkpoints."
+  ],
+  "diagnosis_mode": "DETERMINISTIC_FALLBACK",
+  "requires_human_approval": true,
+  "fallback_reason": "GeminiDiagnosisError"
+}
+Live Gemini diagnosis not verified
+Fallback reason: GeminiDiagnosisError
+PASS: Deterministic fallback operational

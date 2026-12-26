@@ -1,0 +1,33 @@
+=======================================================
+HCL HACKATHON - DAY 06
+Deekshith R - AI Engineer
+DETERMINISTIC FALLBACK DIAGNOSIS
+=======================================================
+{
+  "incident_id": "INC-01",
+  "summary": "Incident INC-01: PARTIAL_LOAD. Pipeline status: FAILED. Affected records: 180.",
+  "evidence_refs": [
+    "EV-001",
+    "EV-002",
+    "EV-003"
+  ],
+  "likely_cause": "Possible interruption during the load stage.",
+  "recommended_actions": [
+    "Review failed load tasks and prepare an idempotent retry plan.",
+    "Request human approval before state-changing recovery."
+  ],
+  "risks": [
+    "Duplicate records or incomplete datasets."
+  ],
+  "confidence": "LOW",
+  "next_diagnostic_checks": [
+    "Compare source and target counts and inspect checkpoints."
+  ],
+  "diagnosis_mode": "DETERMINISTIC_FALLBACK",
+  "requires_human_approval": true
+}
+
+PASS: Deterministic fallback diagnosis
+PASS: Evidence reference verification
+PASS: Human approval requirement
+PASS: Independent operation without Gemini
