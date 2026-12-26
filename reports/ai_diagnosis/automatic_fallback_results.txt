@@ -1,0 +1,27 @@
+============================================================
+HCL HACKATHON - DAY 06
+Deekshith R - AI Engineer
+AUTOMATIC FALLBACK AND RESPONSE HANDLING
+============================================================
+PASS: AI service unavailable
+  Mode: DETERMINISTIC_FALLBACK
+  Fallback reason: ConnectionError
+PASS: Malformed AI response
+  Mode: DETERMINISTIC_FALLBACK
+  Fallback reason: DiagnosisValidationError
+PASS: API timeout
+  Mode: DETERMINISTIC_FALLBACK
+  Fallback reason: TimeoutError
+PASS: AI manually disabled
+  Mode: DETERMINISTIC_FALLBACK
+  Fallback reason: AI_DISABLED
+PASS: Valid simulated AI response
+  Mode: GEMINI
+  Fallback reason: None
+============================================================
+TOTAL TESTS: 5
+PASSED: 5
+FAILED: 0
+SUCCESS RATE: 100%
+Live Gemini requests: 0
+============================================================

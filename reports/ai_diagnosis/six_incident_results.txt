@@ -1,0 +1,63 @@
+=================================================================
+HCL HACKATHON - DAY 06
+Deekshith R - AI Engineer
+SIX MANDATORY INCIDENT DIAGNOSIS SCENARIOS
+=================================================================
+
+Incident: INC-01
+Type: PARTIAL_LOAD
+Affected records: 180
+Likely cause: Possible interruption during the load stage.
+Confidence: LOW
+Human approval: REQUIRED
+Result: PASS
+
+Incident: INC-02
+Type: DUPLICATE_BATCH
+Affected records: 50
+Likely cause: Possible non-idempotent batch retry.
+Confidence: LOW
+Human approval: REQUIRED
+Result: PASS
+
+Incident: INC-03
+Type: PAYMENT_RECONCILIATION_MISMATCH
+Affected records: 10
+Likely cause: Possible inconsistency between order and payment records.
+Confidence: LOW
+Human approval: REQUIRED
+Result: PASS
+
+Incident: INC-04
+Type: SCHEMA_DRIFT
+Affected records: 100
+Likely cause: Possible unexpected source schema modification.
+Confidence: LOW
+Human approval: REQUIRED
+Result: PASS
+
+Incident: INC-05
+Type: LATE_ARRIVING_DATA
+Affected records: 75
+Likely cause: Possible delayed upstream data delivery.
+Confidence: LOW
+Human approval: REQUIRED
+Result: PASS
+
+Incident: INC-06
+Type: DQ_THRESHOLD_BREACH
+Affected records: 150
+Likely cause: Possible source data quality degradation.
+Confidence: LOW
+Human approval: REQUIRED
+Result: PASS
+
+=================================================================
+TOTAL SCENARIOS: 6
+PASSED: 6
+FAILED: 0
+SUCCESS RATE: 100%
+Input incident data modified: NO
+Direct recovery execution: DISABLED
+Live Gemini requests: 0
+=================================================================

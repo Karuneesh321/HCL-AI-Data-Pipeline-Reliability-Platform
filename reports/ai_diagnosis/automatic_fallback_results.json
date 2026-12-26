@@ -1,0 +1,140 @@
+[
+  {
+    "test": "AI service unavailable",
+    "status": "PASS",
+    "output": {
+      "incident_id": "INC-01",
+      "summary": "Incident INC-01: PARTIAL_LOAD. Pipeline status: FAILED. Affected records: 180.",
+      "evidence_refs": [
+        "EV-001",
+        "EV-002",
+        "EV-003"
+      ],
+      "likely_cause": "Possible interruption during the load stage.",
+      "recommended_actions": [
+        "Review failed load tasks and prepare an idempotent retry plan.",
+        "Request human approval before state-changing recovery."
+      ],
+      "risks": [
+        "Duplicate records or incomplete datasets."
+      ],
+      "confidence": "LOW",
+      "next_diagnostic_checks": [
+        "Compare source and target counts and inspect checkpoints."
+      ],
+      "diagnosis_mode": "DETERMINISTIC_FALLBACK",
+      "requires_human_approval": true,
+      "fallback_reason": "ConnectionError"
+    }
+  },
+  {
+    "test": "Malformed AI response",
+    "status": "PASS",
+    "output": {
+      "incident_id": "INC-01",
+      "summary": "Incident INC-01: PARTIAL_LOAD. Pipeline status: FAILED. Affected records: 180.",
+      "evidence_refs": [
+        "EV-001",
+        "EV-002",
+        "EV-003"
+      ],
+      "likely_cause": "Possible interruption during the load stage.",
+      "recommended_actions": [
+        "Review failed load tasks and prepare an idempotent retry plan.",
+        "Request human approval before state-changing recovery."
+      ],
+      "risks": [
+        "Duplicate records or incomplete datasets."
+      ],
+      "confidence": "LOW",
+      "next_diagnostic_checks": [
+        "Compare source and target counts and inspect checkpoints."
+      ],
+      "diagnosis_mode": "DETERMINISTIC_FALLBACK",
+      "requires_human_approval": true,
+      "fallback_reason": "DiagnosisValidationError"
+    }
+  },
+  {
+    "test": "API timeout",
+    "status": "PASS",
+    "output": {
+      "incident_id": "INC-01",
+      "summary": "Incident INC-01: PARTIAL_LOAD. Pipeline status: FAILED. Affected records: 180.",
+      "evidence_refs": [
+        "EV-001",
+        "EV-002",
+        "EV-003"
+      ],
+      "likely_cause": "Possible interruption during the load stage.",
+      "recommended_actions": [
+        "Review failed load tasks and prepare an idempotent retry plan.",
+        "Request human approval before state-changing recovery."
+      ],
+      "risks": [
+        "Duplicate records or incomplete datasets."
+      ],
+      "confidence": "LOW",
+      "next_diagnostic_checks": [
+        "Compare source and target counts and inspect checkpoints."
+      ],
+      "diagnosis_mode": "DETERMINISTIC_FALLBACK",
+      "requires_human_approval": true,
+      "fallback_reason": "TimeoutError"
+    }
+  },
+  {
+    "test": "AI manually disabled",
+    "status": "PASS",
+    "output": {
+      "incident_id": "INC-01",
+      "summary": "Incident INC-01: PARTIAL_LOAD. Pipeline status: FAILED. Affected records: 180.",
+      "evidence_refs": [
+        "EV-001",
+        "EV-002",
+        "EV-003"
+      ],
+      "likely_cause": "Possible interruption during the load stage.",
+      "recommended_actions": [
+        "Review failed load tasks and prepare an idempotent retry plan.",
+        "Request human approval before state-changing recovery."
+      ],
+      "risks": [
+        "Duplicate records or incomplete datasets."
+      ],
+      "confidence": "LOW",
+      "next_diagnostic_checks": [
+        "Compare source and target counts and inspect checkpoints."
+      ],
+      "diagnosis_mode": "DETERMINISTIC_FALLBACK",
+      "requires_human_approval": true,
+      "fallback_reason": "AI_DISABLED"
+    }
+  },
+  {
+    "test": "Valid simulated AI response",
+    "status": "PASS",
+    "output": {
+      "incident_id": "INC-01",
+      "summary": "Partial-load incident detected.",
+      "evidence_refs": [
+        "EV-002",
+        "EV-003"
+      ],
+      "likely_cause": "Possible load interruption.",
+      "recommended_actions": [
+        "Inspect failed task and prepare recovery plan."
+      ],
+      "risks": [
+        "Duplicate records during retry."
+      ],
+      "confidence": "MEDIUM",
+      "next_diagnostic_checks": [
+        "Compare source and target counts."
+      ],
+      "diagnosis_mode": "GEMINI",
+      "requires_human_approval": true,
+      "fallback_reason": null
+    }
+  }
+]
