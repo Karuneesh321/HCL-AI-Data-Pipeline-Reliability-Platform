@@ -2,6 +2,8 @@
 
 A local synthetic-data prototype for detecting data pipeline incidents, assessing business impact, assisting root-cause analysis, planning controlled recovery and verifying results.
 
+Dashboard screenshots and their technical interpretation are documented in [docs/dashboard_evidence.md](docs/dashboard_evidence.md).
+
 > This is a hackathon demonstration using fictional data. It is not connected to HCL or any production system.
 
 ## Current foundation modules
