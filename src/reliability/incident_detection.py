@@ -42,10 +42,7 @@ def _create_incident(
 
 
 def detect_incidents(bundle):
-    """
-    Detect six reliability incidents from normalized input data.
-    Business impact is calculated using deterministic Python logic.
-    """
+    """Detect six reliability incidents from normalized input data."""
 
     datasets = bundle
     config = bundle["pipeline_config"]
@@ -57,7 +54,6 @@ def detect_incidents(bundle):
 
     incidents = []
 
-    # Calculate financial impact for each incident type
     business_impacts = calculate_business_impact(bundle)
 
     criticality = config["pipeline_criticality"]
@@ -102,7 +98,7 @@ def detect_incidents(bundle):
             )
         )
 
-    # RULE 2: DUPLICATE ORDER RECORDS
+    # RULE 2: DUPLICATE BATCH
     duplicate_orders = orders[
         orders.duplicated(
             subset=["order_id"],
@@ -130,7 +126,7 @@ def detect_incidents(bundle):
         incidents.append(
             _create_incident(
                 run_id,
-                "DUPLICATE_RECORDS",
+                "DUPLICATE_BATCH",
                 "WARNING",
                 duplicate_count,
                 criticality.get("orders_daily", 3),
@@ -289,7 +285,7 @@ def detect_incidents(bundle):
             )
         )
 
-    # Attach calculated business impact to every incident
+    # Attach calculated business impact
     for incident in incidents:
         incident["business_impact_amount"] = business_impacts.get(
             incident["incident_type"],

@@ -25,6 +25,20 @@ def test_duplicate_order_detection():
     assert result["extra_duplicate_records"] == 20
 
 
+def test_duplicate_incident_uses_recovery_compatible_type():
+    bundle = load_inputs()
+    incidents = detect_incidents(bundle)
+
+    duplicate_incidents = [
+        incident for incident in incidents
+        if incident["incident_type"] == "DUPLICATE_BATCH"
+    ]
+
+    assert len(duplicate_incidents) == 1
+    assert duplicate_incidents[0]["affected_records"] == 20
+    assert duplicate_incidents[0]["pipeline_status"] == "WARNING"
+
+
 def test_payment_reconciliation():
     bundle = load_inputs()
     result = reconcile_payments(
@@ -45,4 +59,3 @@ def test_order_data_quality():
     assert result["failed_count"] == 20
     assert result["valid_count"] == 500
     assert result["status"] == "FAIL"
-
