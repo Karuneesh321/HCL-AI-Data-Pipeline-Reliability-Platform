@@ -1,0 +1,32 @@
+{
+  "incident_id": "INC-01",
+  "run_id": "DEMO-RUN-001",
+  "incident_type": "PARTIAL_LOAD",
+  "pipeline_status": "FAILED",
+  "affected_records": 180,
+  "business_impact_amount": 0,
+  "pipeline_criticality": 5,
+  "evidence": [
+    {
+      "evidence_id": "EV-001",
+      "source_file": "pipeline_runs.csv",
+      "description": "Synthetic demonstration source record count",
+      "observed_value": 500,
+      "expected_value": 500
+    },
+    {
+      "evidence_id": "EV-002",
+      "source_file": "pipeline_tasks.csv",
+      "description": "Synthetic demonstration loaded record count",
+      "observed_value": 320,
+      "expected_value": 500
+    },
+    {
+      "evidence_id": "EV-003",
+      "source_file": "pipeline_logs.csv",
+      "description": "Synthetic demonstration load task status",
+      "observed_value": "FAILED",
+      "expected_value": "SUCCESS"
+    }
+  ]
+}
