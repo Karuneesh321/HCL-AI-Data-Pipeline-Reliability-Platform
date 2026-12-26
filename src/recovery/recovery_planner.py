@@ -187,6 +187,13 @@ def generate_recovery_plan(incident: dict[str, Any]) -> dict[str, Any]:
 
     incident_type = incident["incident_type"].upper()
 
+    incident_type_aliases = {
+        "PAYMENT_RECONCILIATION_MISMATCH": "PAYMENT_MISMATCH",
+        "DQ_THRESHOLD_BREACH": "DATA_QUALITY_BREACH",
+    }
+
+    incident_type = incident_type_aliases.get(incident_type, incident_type)
+
     if incident_type not in RECOVERY_PLANS:
         raise ValueError(f"Unsupported incident type: {incident_type}")
 

@@ -73,3 +73,33 @@ def test_unknown_incident_rejected(sample_incident):
 
     with pytest.raises(ValueError):
         generate_recovery_plan(sample_incident)
+
+
+
+
+
+
+
+@pytest.mark.parametrize(
+    "input_type, expected_type",
+    [
+        ("PAYMENT_RECONCILIATION_MISMATCH", "PAYMENT_MISMATCH"),
+        ("DQ_THRESHOLD_BREACH", "DATA_QUALITY_BREACH"),
+    ],
+)
+def test_incident_type_aliases(input_type, expected_type):
+    incident = {
+        "incident_id": "INC-ALIAS",
+        "run_id": "RUN-ALIAS",
+        "incident_type": input_type,
+        "pipeline_status": "FAILED",
+        "affected_records": 10,
+        "business_impact_amount": 1000.0,
+        "pipeline_criticality": 3,
+        "evidence": [{"evidence_id": "EV-01"}],
+    }
+
+    result = generate_recovery_plan(incident)
+
+    assert result["recovery_plan"]["status"] == "PENDING_REVIEW"
+    assert result["incident_type"] == expected_type
