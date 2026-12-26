@@ -1,0 +1,13 @@
+============================================================
+HCL HACKATHON - DAY 06
+Deekshith R - AI Engineer
+LIVE AI ROOT CAUSE DIAGNOSIS
+============================================================
+PASS: Incident input validation
+Incident ID: INC-01
+Incident type: PARTIAL_LOAD
+Affected records: 180
+Model: gemini-3.8-flash
+Requesting AI diagnosis...
+FAIL: GeminiDiagnosisError
+Gemini request failed: ClientError
