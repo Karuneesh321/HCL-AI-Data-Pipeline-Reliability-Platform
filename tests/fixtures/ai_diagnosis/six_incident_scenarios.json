@@ -1,0 +1,110 @@
+[
+  {
+    "incident_id": "INC-01",
+    "run_id": "DEMO-INC-01",
+    "incident_type": "PARTIAL_LOAD",
+    "pipeline_status": "FAILED",
+    "affected_records": 180,
+    "business_impact_amount": 0,
+    "pipeline_criticality": 5,
+    "evidence": [
+      {
+        "evidence_id": "EV-INC-01-01",
+        "source_file": "pipeline_tasks.csv",
+        "description": "Synthetic test evidence: Loaded record count",
+        "observed_value": 320,
+        "expected_value": 500
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-02",
+    "run_id": "DEMO-INC-02",
+    "incident_type": "DUPLICATE_BATCH",
+    "pipeline_status": "FAILED",
+    "affected_records": 50,
+    "business_impact_amount": 0,
+    "pipeline_criticality": 5,
+    "evidence": [
+      {
+        "evidence_id": "EV-INC-02-01",
+        "source_file": "orders_batch.csv",
+        "description": "Synthetic test evidence: Duplicate records after retry",
+        "observed_value": 50,
+        "expected_value": 0
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-03",
+    "run_id": "DEMO-INC-03",
+    "incident_type": "PAYMENT_RECONCILIATION_MISMATCH",
+    "pipeline_status": "FAILED",
+    "affected_records": 10,
+    "business_impact_amount": 0,
+    "pipeline_criticality": 5,
+    "evidence": [
+      {
+        "evidence_id": "EV-INC-03-01",
+        "source_file": "payments_batch.csv",
+        "description": "Synthetic test evidence: Payment reconciliation difference",
+        "observed_value": 25000,
+        "expected_value": 0
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-04",
+    "run_id": "DEMO-INC-04",
+    "incident_type": "SCHEMA_DRIFT",
+    "pipeline_status": "FAILED",
+    "affected_records": 100,
+    "business_impact_amount": 0,
+    "pipeline_criticality": 5,
+    "evidence": [
+      {
+        "evidence_id": "EV-INC-04-01",
+        "source_file": "pipeline_logs.csv",
+        "description": "Synthetic test evidence: Source schema validation",
+        "observed_value": "MISMATCH",
+        "expected_value": "MATCH"
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-05",
+    "run_id": "DEMO-INC-05",
+    "incident_type": "LATE_ARRIVING_DATA",
+    "pipeline_status": "FAILED",
+    "affected_records": 75,
+    "business_impact_amount": 0,
+    "pipeline_criticality": 5,
+    "evidence": [
+      {
+        "evidence_id": "EV-INC-05-01",
+        "source_file": "pipeline_runs.csv",
+        "description": "Synthetic test evidence: Data arrival delay in minutes",
+        "observed_value": 120,
+        "expected_value": 0
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-06",
+    "run_id": "DEMO-INC-06",
+    "incident_type": "DQ_THRESHOLD_BREACH",
+    "pipeline_status": "FAILED",
+    "affected_records": 150,
+    "business_impact_amount": 0,
+    "pipeline_criticality": 5,
+    "evidence": [
+      {
+        "evidence_id": "EV-INC-06-01",
+        "source_file": "data_quality_results.csv",
+        "description": "Synthetic test evidence: Invalid record percentage",
+        "observed_value": 15,
+        "expected_value": 5
+      }
+    ]
+  }
+]
