@@ -1,0 +1,22 @@
+Day 06 foundation validation
+=============================
+Input files loaded: 8
+pipeline_runs.csv: 6 rows
+pipeline_tasks.csv: 18 rows
+pipeline_logs.csv: 6 rows
+orders_batch.csv: 520 rows
+payments_batch.csv: 358 rows
+inventory_snapshot.csv: 50 rows
+data_quality_results.csv: 7 rows
+orders unique order IDs: 500
+orders duplicate rows by order_id: 20
+payments duplicate order references: 8
+raw files modified by loader: False
+
+Demo incident priority preview:
+1. INC-01 | CRITICAL | score=88.0 | Partial pipeline load
+2. INC-04 | CRITICAL | score=78.0 | Schema drift
+3. INC-03 | HIGH | score=57.0 | Payment reconciliation mismatch
+4. INC-02 | MEDIUM | score=40.4 | Duplicate batch after retry
+5. INC-06 | MEDIUM | score=32.6 | Data-quality threshold breach
+6. INC-05 | MEDIUM | score=31.3 | Late-arriving data

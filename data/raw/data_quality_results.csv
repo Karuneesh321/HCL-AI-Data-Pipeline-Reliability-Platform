@@ -1,0 +1,8 @@
+run_id,rule_name,checked_count,failed_count,status
+RUN-INC-01,loaded_count_matches_source,500,180,FAIL
+RUN-INC-02,unique_order_id,520,20,FAIL
+RUN-INC-03,payment_reference_unique,358,8,FAIL
+RUN-INC-03,payment_amount_matches_order,350,10,FAIL
+RUN-INC-04,schema_contract_match,8,1,FAIL
+RUN-INC-05,event_after_watermark,500,15,FAIL
+RUN-INC-06,order_record_validity,500,20,FAIL

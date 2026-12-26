@@ -1,0 +1,7 @@
+timestamp,run_id,stage,severity,error_code,message
+2026-12-26T01:14:00Z,RUN-INC-01,LOAD,ERROR,LOAD_TIMEOUT,Load timed out after 320 of 500 rows were committed to the demo target.
+2026-12-26T02:11:00Z,RUN-INC-02,LOAD,WARNING,RETRY_DUPLICATE_BATCH,Retry processed a previously seen batch; duplicate order keys detected.
+2026-12-26T02:43:00Z,RUN-INC-03,RECONCILIATION,ERROR,PAYMENT_VARIANCE,Successful payment references and order totals do not reconcile.
+2026-12-26T03:06:00Z,RUN-INC-04,INGESTION,ERROR,SCHEMA_DRIFT,Incoming field unit_cost was observed where the contract expects unit_price.
+2026-12-26T03:40:00Z,RUN-INC-05,INCREMENTAL_LOAD,WARNING,LATE_ARRIVING_DATA,15 event dates are earlier than the last successful watermark.
+2026-12-26T04:12:00Z,RUN-INC-06,QUALITY_GATE,WARNING,QUALITY_THRESHOLD_BREACH,"Invalid dates, missing customer keys and negative quantities exceed the configured failure threshold."

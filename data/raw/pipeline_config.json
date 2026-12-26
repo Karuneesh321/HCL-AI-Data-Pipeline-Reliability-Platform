@@ -1,0 +1,68 @@
+{
+  "project_name": "NorthStar Retail Analytics - Day 06 Reliability Demo",
+  "environment": "local_synthetic_demo",
+  "currency": "USD",
+  "source_paths": {
+    "pipeline_runs": "data/raw/pipeline_runs.csv",
+    "pipeline_tasks": "data/raw/pipeline_tasks.csv",
+    "pipeline_logs": "data/raw/pipeline_logs.csv",
+    "orders_batch": "data/raw/orders_batch.csv",
+    "payments_batch": "data/raw/payments_batch.csv",
+    "inventory_snapshot": "data/raw/inventory_snapshot.csv",
+    "data_quality_results": "data/raw/data_quality_results.csv"
+  },
+  "expected_thresholds": {
+    "max_data_quality_failure_rate": 0.02,
+    "payment_amount_tolerance": 0.01,
+    "late_arrival_lookback_days": 7,
+    "severity": {
+      "critical_min_affected_records": 100,
+      "critical_min_business_impact_amount": 10000,
+      "high_min_affected_records": 50,
+      "high_min_business_impact_amount": 5000,
+      "medium_min_affected_records": 10,
+      "medium_min_business_impact_amount": 1000
+    }
+  },
+  "retry_limit": 2,
+  "last_successful_watermark": "2026-12-25T00:00:00Z",
+  "pipeline_criticality": {
+    "orders_daily": 5,
+    "payments_reconciliation": 5,
+    "orders_ingestion": 4,
+    "orders_incremental": 4,
+    "orders_quality_gate": 4
+  },
+  "allowed_recovery_operations": [
+    "deduplicate_staging_copy",
+    "quarantine_invalid_rows",
+    "replay_to_temporary_target"
+  ],
+  "schema_contracts": {
+    "orders_batch": {
+      "order_id": "string",
+      "customer_id": "string",
+      "product_id": "string",
+      "order_date": "datetime",
+      "quantity": "integer",
+      "unit_price": "decimal",
+      "discount": "decimal",
+      "source_system": "string"
+    }
+  },
+  "schema_drift_demo": {
+    "run_id": "RUN-INC-04",
+    "expected_field": "unit_price",
+    "incoming_field": "unit_cost",
+    "expected_type": "decimal",
+    "incoming_type": "string",
+    "note": "Synthetic schema-drift evidence is represented by the run log and this explicit contract comparison probe."
+  },
+  "notes": [
+    "All records are synthetic and generated with a fixed random seed.",
+    "The raw order file contains 500 unique business orders plus 20 retry duplicates (520 rows total).",
+    "The raw payment file contains 350 base payment records plus 8 duplicate payment references (358 rows total).",
+    "The order file intentionally contains 12 negative quantities, 8 missing customer keys and 15 late-arriving event dates.",
+    "Do not connect this demo to production systems. Raw files must remain unchanged during recovery simulations."
+  ]
+}

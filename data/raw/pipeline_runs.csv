@@ -1,0 +1,7 @@
+run_id,pipeline_name,start_time,end_time,status,source_count,processed_count,rejected_count,loaded_count
+RUN-INC-01,orders_daily,2026-12-26T01:00:00Z,2026-12-26T01:14:00Z,FAILED,500,500,0,320
+RUN-INC-02,orders_daily_retry,2026-12-26T02:00:00Z,2026-12-26T02:11:00Z,WARNING,500,520,0,520
+RUN-INC-03,payments_reconciliation,2026-12-26T02:30:00Z,2026-12-26T02:43:00Z,WARNING,500,358,0,358
+RUN-INC-04,orders_ingestion,2026-12-26T03:00:00Z,2026-12-26T03:06:00Z,FAILED,500,0,500,0
+RUN-INC-05,orders_incremental,2026-12-26T03:30:00Z,2026-12-26T03:40:00Z,WARNING,500,500,15,485
+RUN-INC-06,orders_quality_gate,2026-12-26T04:00:00Z,2026-12-26T04:12:00Z,WARNING,500,500,20,480

@@ -1,0 +1,52 @@
+{
+  "description": "Shared interface contract between observability, incident detection, severity, AI diagnosis and recovery modules.",
+  "required_fields": [
+    "incident_id",
+    "run_id",
+    "incident_type",
+    "pipeline_status",
+    "affected_records",
+    "business_impact_amount",
+    "pipeline_criticality",
+    "evidence"
+  ],
+  "optional_fields": [
+    "title",
+    "status",
+    "summary",
+    "evidence_refs",
+    "root_cause",
+    "confidence",
+    "recovery_plan",
+    "verification_status"
+  ],
+  "field_types": {
+    "incident_id": "string",
+    "run_id": "string",
+    "incident_type": "string",
+    "pipeline_status": "string: FAILED|WARNING|SUCCESS|UNKNOWN",
+    "affected_records": "integer >= 0",
+    "business_impact_amount": "number >= 0",
+    "pipeline_criticality": "integer 1..5",
+    "evidence": "array of evidence objects or references"
+  },
+  "evidence_object": {
+    "evidence_id": "string",
+    "source_file": "string",
+    "description": "string",
+    "observed_value": "string|number|null",
+    "expected_value": "string|number|null"
+  },
+  "severity_fields_added_by_karunesh": [
+    "severity",
+    "severity_reason",
+    "priority_score",
+    "priority_rank"
+  ],
+  "contract_rules": [
+    "All numeric business impact values must come from deterministic Python/SQL calculations, not AI-generated estimates.",
+    "Do not silently rename shared fields; coordinate changes before merging.",
+    "Evidence must reference an input file, run ID, task ID, log record or validation rule.",
+    "AI diagnosis is advisory and must not directly execute recovery operations."
+  ]
+}
