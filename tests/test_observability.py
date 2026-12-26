@@ -1,9 +1,12 @@
+
 import pytest
 import pandas as pd
 import json
 
 from src.ingestion.load_inputs import load_inputs
 from src.observability import generate_monitoring_report
+from src.observability.run_metrics import calculate_run_metrics
+from src.observability.task_metrics import calculate_task_metrics
 
 
 @pytest.fixture(scope="module")
@@ -96,11 +99,6 @@ def test_consolidated_report(report):
     assert "log_summary" in report
     assert "quality_summary" in report
     assert "run_reports" in report
-    import pandas as pd
-import json
-
-from src.observability.run_metrics import calculate_run_metrics
-from src.observability.task_metrics import calculate_task_metrics
 
 
 def test_zero_source_count():
@@ -130,6 +128,7 @@ def test_json_serialization(report):
     result = json.dumps(report, allow_nan=False)
     assert isinstance(result, str)
 
+
 @pytest.mark.parametrize(
     "source, processed, rejected, loaded",
     [
@@ -154,3 +153,30 @@ def test_reconciliation_definition(
     assert result["loading_gap"] == 0
     assert not result["count_mismatch"]
     assert not result["incomplete_load"]
+
+
+# Actual dataset reconciliation tests
+@pytest.mark.parametrize(
+    "run_id, expected_processed, expected_rejected",
+    [
+        ("RUN-INC-05", 485, 15),
+        ("RUN-INC-06", 480, 20)
+    ]
+)
+def test_actual_dataset_reconciliation(
+    run_id, expected_processed, expected_rejected
+):
+    data = load_inputs()
+    metrics = calculate_run_metrics(data["pipeline_runs"])
+
+    row = metrics.loc[metrics["run_id"] == run_id].iloc[0]
+
+    assert row["source_count"] == 500
+    assert row["processed_count"] == expected_processed
+    assert row["rejected_count"] == expected_rejected
+    assert row["loaded_count"] == expected_processed
+
+    assert row["processing_gap"] == 0
+    assert row["loading_gap"] == 0
+    assert not row["count_mismatch"]
+    assert not row["incomplete_load"]

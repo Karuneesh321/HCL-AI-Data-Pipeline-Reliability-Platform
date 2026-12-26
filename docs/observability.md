@@ -30,15 +30,31 @@ report = generate_monitoring_report()
 
 ## Testing
 
-- Automated tests: 18
-- Passed: 18
+- Total automated tests: 20
+- Passed: 20
 - Failed: 0
 - Pass rate: 100%
-- Reconciliation definitions validated.
-- Zero source count handling verified.
-- Input DataFrame preservation verified.
-- JSON serialization verified.
+- Original observability tests: 12
+- Edge-case tests: 3
+- Reconciliation definition tests: 3
+- Actual dataset reconciliation tests: 2
 
+## Final Reconciliation Verification
+
+| Metric | INC-05 | INC-06 |
+|---|---:|---:|
+| Source count | 500 | 500 |
+| Processed count | 485 | 480 |
+| Rejected count | 15 | 20 |
+| Loaded count | 485 | 480 |
+| Processing gap | 0 | 0 |
+| Loading gap | 0 | 0 |
+
+Both corrected incidents have been successfully
+validated against the actual input dataset.
+
+All three monitoring reports have been regenerated
+using the corrected source data.
 ## Generated Reports
 
 - reports/observability/monitoring_report.json
@@ -50,12 +66,6 @@ report = generate_monitoring_report()
 
 Raw input files remain unchanged. All metrics are calculated deterministically using Python and Pandas without AI dependency.
 
-## Known Limitations
-- Count definitions confirmed by the team leader.
-- Monitoring reports require regeneration after
-  the corrected synthetic input data is published.
-- Task-level failure stages and log-reported error stages are preserved separately.
-- Current automated tests validate the supplied synthetic dataset; additional edge-case testing is required.
 
 ## Team Handoff
 

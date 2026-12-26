@@ -7,8 +7,8 @@
         "total_source_records": 3000,
         "total_loaded_records": 2163,
         "total_rejected_records": 535,
-        "runs_with_count_mismatch": 5,
-        "incomplete_runs": 3
+        "runs_with_count_mismatch": 3,
+        "incomplete_runs": 1
     },
     "task_summary": {
         "total_tasks": 18,
@@ -370,16 +370,16 @@
             "pipeline_status": "WARNING",
             "duration_seconds": 600.0,
             "source_count": 500,
-            "processed_count": 500,
+            "processed_count": 485,
             "rejected_count": 15,
             "loaded_count": 485,
             "source_load_gap": 15,
-            "processing_gap": -15,
-            "loading_gap": 15,
+            "processing_gap": 0,
+            "loading_gap": 0,
             "load_percentage": 97.0,
             "rejection_percentage": 3.0,
-            "count_mismatch": true,
-            "incomplete_load": true,
+            "count_mismatch": false,
+            "incomplete_load": false,
             "failed_stages": [],
             "error_log_stages": [],
             "error_codes": [],
@@ -428,20 +428,6 @@
                     "description": "RUN-INC-05: Source-to-load gap",
                     "observed_value": 15,
                     "expected_value": null
-                },
-                {
-                    "evidence_id": "RUN-INC-05-processing_gap",
-                    "source_file": "pipeline_runs.csv",
-                    "description": "RUN-INC-05: Processing count gap",
-                    "observed_value": -15,
-                    "expected_value": null
-                },
-                {
-                    "evidence_id": "RUN-INC-05-loading_gap",
-                    "source_file": "pipeline_runs.csv",
-                    "description": "RUN-INC-05: Processed-to-loaded gap",
-                    "observed_value": 15,
-                    "expected_value": null
                 }
             ]
         },
@@ -451,16 +437,16 @@
             "pipeline_status": "WARNING",
             "duration_seconds": 720.0,
             "source_count": 500,
-            "processed_count": 500,
+            "processed_count": 480,
             "rejected_count": 20,
             "loaded_count": 480,
             "source_load_gap": 20,
-            "processing_gap": -20,
-            "loading_gap": 20,
+            "processing_gap": 0,
+            "loading_gap": 0,
             "load_percentage": 96.0,
             "rejection_percentage": 4.0,
-            "count_mismatch": true,
-            "incomplete_load": true,
+            "count_mismatch": false,
+            "incomplete_load": false,
             "failed_stages": [],
             "error_log_stages": [],
             "error_codes": [],
@@ -507,20 +493,6 @@
                     "evidence_id": "RUN-INC-06-source_load_gap",
                     "source_file": "pipeline_runs.csv",
                     "description": "RUN-INC-06: Source-to-load gap",
-                    "observed_value": 20,
-                    "expected_value": null
-                },
-                {
-                    "evidence_id": "RUN-INC-06-processing_gap",
-                    "source_file": "pipeline_runs.csv",
-                    "description": "RUN-INC-06: Processing count gap",
-                    "observed_value": -20,
-                    "expected_value": null
-                },
-                {
-                    "evidence_id": "RUN-INC-06-loading_gap",
-                    "source_file": "pipeline_runs.csv",
-                    "description": "RUN-INC-06: Processed-to-loaded gap",
                     "observed_value": 20,
                     "expected_value": null
                 }
